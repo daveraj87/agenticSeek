@@ -9,6 +9,12 @@ import { useTheme } from "./contexts/ThemeContext";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 console.log("Using backend URL:", BACKEND_URL);
 
+const EXAMPLES = [
+  { title: "Research something", text: "Search the web for the best note-taking apps and summarise them" },
+  { title: "Save a note", text: "Write my ideas for this week into a file called ideas.txt" },
+  { title: "Find a file", text: "Find the files in my work folder that mention invoices" },
+];
+
 function App() {
   const { isDark } = useTheme();
   const [query, setQuery] = useState("");
@@ -135,7 +141,7 @@ function App() {
   const updateData = (data) => {
     setResponseData((prev) => ({
       ...prev,
-      blocks: data.blocks || prev.blocks || null,
+      blocks: data.blocks || prev?.blocks || null,
       done: data.done,
       answer: data.answer,
       agent_name: data.agent_name,
@@ -170,12 +176,11 @@ function App() {
 
     try {
       console.log("Sending query:", query);
-      setQuery("waiting for response...");
+      setQuery("");
       const res = await axios.post(`${BACKEND_URL}/query`, {
         query,
         tts_enabled: false,
       });
-      setQuery("Enter your query...");
       console.log("Response:", res.data);
       const data = res.data;
       updateData(data);
@@ -189,7 +194,6 @@ function App() {
     } finally {
       console.log("Query completed");
       setIsLoading(false);
-      setQuery("");
     }
   };
 
@@ -216,45 +220,43 @@ function App() {
             <h1>Save It Somewhere</h1>
           </div>
         </div>
-        <div className="header-status">
-          <div
-            className={`status-indicator ${isOnline ? "online" : "offline"}`}
-          >
-            <div className="status-dot"></div>
-            <span className="status-text">
-              {isOnline ? "Online" : "Offline"}
-            </span>
-          </div>
-        </div>
         <div className="header-actions">
-          <a
-            href="https://github.com/Fosowl/agenticSeek"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="action-button github-link"
-            aria-label="View on GitHub"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-            </svg>
-            <span className="action-text">GitHub</span>
-          </a>
+          <div className={`status-indicator ${isOnline ? "online" : "offline"}`}>
+            <div className="status-dot"></div>
+            <span>{isOnline ? "Ready" : "Not connected"}</span>
+          </div>
           <div>
             <ThemeToggle />
           </div>
         </div>
       </header>
       <main className="main">
-        <ResizableLayout initialLeftWidth={50}>
-          <div className="chat-section">
-            <h2>Chat Interface</h2>
-            <div className="messages">
-              {messages.length === 0 ? (
-                <p className="placeholder">
-                  No messages yet. Type below to start!
-                </p>
-              ) : (
-                messages.map((msg, index) => (
+        {(() => {
+          const chat = (
+          <div className={`chat-section ${messages.length === 0 ? "empty" : ""}`}>
+            {messages.length === 0 ? (
+              <div className="welcome">
+                <h2>
+                  What can I help you with<span className="dot">?</span>
+                </h2>
+                <p>Type it in your own words, or start with one of these.</p>
+                <div className="examples">
+                  {EXAMPLES.map((example) => (
+                    <button
+                      type="button"
+                      key={example.title}
+                      className="example"
+                      onClick={() => setQuery(example.text)}
+                    >
+                      <strong>{example.title}</strong>
+                      <span>{example.text}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="messages">
+                {messages.map((msg, index) => (
                   <div
                     key={index}
                     className={`message ${
@@ -294,14 +296,14 @@ function App() {
                       <ReactMarkdown>{msg.content}</ReactMarkdown>
                     </div>
                   </div>
-                ))
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-            {isOnline && <div className="loading-animation">{status}</div>}
-            {!isLoading && !isOnline && (
-              <p className="loading-animation">
-                System offline. Deploy backend first.
+                ))}
+                <div ref={messagesEndRef} />
+              </div>
+            )}
+            {isLoading && <div className="notice">{status}</div>}
+            {!isOnline && (
+              <p className="notice">
+                The AI isn't connected yet, so messages can't be sent.
               </p>
             )}
             <form onSubmit={handleSubmit} className="input-form">
@@ -309,14 +311,15 @@ function App() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type your query..."
+                placeholder="Ask for anything..."
+                aria-label="Your message"
                 disabled={isLoading}
               />
               <div className="action-buttons">
                 <button
                   type="submit"
-                  disabled={isLoading}
-                  className="icon-button"
+                  disabled={isLoading || !isOnline || !query.trim()}
+                  className="icon-button send-button"
                   aria-label="Send message"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -329,6 +332,7 @@ function App() {
                     />
                   </svg>
                 </button>
+                {isLoading && (
                 <button
                   type="button"
                   onClick={handleStop}
@@ -346,18 +350,24 @@ function App() {
                     />
                   </svg>
                 </button>
+                )}
               </div>
             </form>
           </div>
-
+          );
+          const hasSteps = Object.values(responseData?.blocks || {}).length > 0;
+          if (!hasSteps && !isLoading && !error) return chat;
+          return (
+            <ResizableLayout initialLeftWidth={55}>
+              {chat}
           <div className="computer-section">
-            <h2>Computer View</h2>
+            <h2>What it's doing</h2>
             <div className="view-selector">
               <button
                 className={currentView === "blocks" ? "active" : ""}
                 onClick={() => setCurrentView("blocks")}
               >
-                Editor View
+                Steps
               </button>
               <button
                 className={currentView === "screenshot" ? "active" : ""}
@@ -367,7 +377,7 @@ function App() {
                     : handleGetScreenshot
                 }
               >
-                Browser View
+                Web page
               </button>
             </div>
             <div className="content">
@@ -413,8 +423,16 @@ function App() {
               )}
             </div>
           </div>
-        </ResizableLayout>
+            </ResizableLayout>
+          );
+        })()}
       </main>
+      <footer className="credit">
+        Built on{" "}
+        <a href="https://github.com/Fosowl/agenticSeek" target="_blank" rel="noopener noreferrer">
+          AgenticSeek
+        </a>
+      </footer>
     </div>
   );
 }
