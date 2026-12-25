@@ -5,6 +5,7 @@ import "./App.css";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { ResizableLayout } from "./components/ResizableLayout";
 import { useTheme } from "./contexts/ThemeContext";
+import { replyText, isRepeatReply } from "./replies";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 console.log("Using backend URL:", BACKEND_URL);
@@ -34,34 +35,26 @@ function App() {
       const data = res.data;
 
       updateData(data);
-      if (!data.answer || data.answer.trim() === "") {
+      const content = replyText(data.answer, data.blocks);
+      if (!content) {
         return;
       }
-      const normalizedNewAnswer = normalizeAnswer(data.answer);
-      const answerExists = messages.some(
-        (msg) => normalizeAnswer(msg.content) === normalizedNewAnswer
+      const reply = {
+        type: "agent",
+        content,
+        reasoning: data.reasoning,
+        agentName: data.agent_name,
+        status: data.status,
+        uid: data.uid,
+      };
+      setMessages((prev) =>
+        isRepeatReply(prev, reply) ? prev : [...prev, reply]
       );
-      if (!answerExists) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            type: "agent",
-            content: data.answer,
-            reasoning: data.reasoning,
-            agentName: data.agent_name,
-            status: data.status,
-            uid: data.uid,
-          },
-        ]);
-        setStatus(data.status);
-        scrollToBottom();
-      } else {
-        console.log("Duplicate answer detected, skipping:", data.answer);
-      }
+      setStatus(data.status);
     } catch (error) {
       console.error("Error fetching latest answer:", error);
     }
-  }, [messages]);
+  }, []);
 
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -114,17 +107,9 @@ function App() {
     }
   };
 
-  const normalizeAnswer = (answer) => {
-    return answer
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .replace(/[.,!?]/g, "");
-  };
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView?.({ behavior: "smooth" });
+  }, [messages]);
 
   const toggleReasoning = (messageIndex) => {
     setExpandedReasoning((prev) => {
