@@ -171,6 +171,10 @@ class Agent():
         """
         memory = self.memory.get()
         thought = self.llm.respond(memory, self.verbose)
+        if not thought:  # some models occasionally send back nothing; ask once more
+            thought = self.llm.respond(memory, self.verbose)
+        if not thought:
+            raise Exception("The AI sent an empty reply. Please try again.")
 
         reasoning = self.extract_reasoning_text(thought)
         answer = self.remove_reasoning_text(thought)

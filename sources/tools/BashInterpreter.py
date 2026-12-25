@@ -85,38 +85,9 @@ class BashInterpreter(Tools):
         """
         check if bash command failed.
         """
-        error_patterns = [
-            r"expected",
-            r"errno",
-            r"failed",
-            r"invalid",
-            r"unrecognized",
-            r"exception",
-            r"syntax",
-            r"segmentation fault",
-            r"core dumped",
-            r"unexpected",
-            r"denied",
-            r"not recognized",
-            r"not permitted",
-            r"not installed",
-            r"not found",
-            r"aborted",
-            r"no such",
-            r"too many",
-            r"too few",
-            r"busy",
-            r"broken pipe",
-            r"missing",
-            r"undefined",
-            r"refused",
-            r"unreachable",
-            r"not known"
-        ]
-        combined_pattern = "|".join(error_patterns)
-        if re.search(combined_pattern, feedback, re.IGNORECASE):
-            return True
-        return False
+        # execute() words every failure itself, from the exit code. Searching the text for
+        # words like "missing" marked saved notes as failed and made the AI try again.
+        return feedback.lstrip().startswith(("Command ", "Unsafe command"))
 
 if __name__ == "__main__":
     bash = BashInterpreter()
