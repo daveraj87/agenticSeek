@@ -1,3 +1,4 @@
+import re
 import os
 import sys
 import torch
@@ -438,6 +439,16 @@ class AgentRouter:
         self.logger.error("Planner agent not found.")
         return None
     
+    def is_simple_save(self, text: str) -> bool:
+        """
+        A request to put a note into a named text file needs one step, not a plan.
+        Anything that also asks for searching, code or a follow-up goes the normal way.
+        """
+        starts_with_save = re.match(r"\s*(?:please\s+)?(?:save|write|store|note|jot|put|record|add|append)\b", text, re.I)
+        names_text_file = re.search(r"\b[\w-]+\.(?:txt|md)\b", text, re.I)
+        needs_more = re.search(r"\b(?:search|browse|web|online|research|then|script|program|code)\b", text, re.I)
+        return bool(starts_with_save and names_text_file and not needs_more)
+
     def select_agent(self, text: str) -> Agent:
         """
         Select the appropriate agent based on the text.
@@ -449,6 +460,11 @@ class AgentRouter:
         assert len(self.agents) > 0, "No agents available."
         if len(self.agents) == 1:
             return self.agents[0]
+        if self.is_simple_save(text):
+            for agent in self.agents:
+                if agent.role == "files":
+                    pretty_print(f"Simple save, routing to {agent.agent_name}.", color="info")
+                    return agent
         lang = self.lang_analysis.detect_language(text)
         text = self.find_first_sentence(text)
         text = self.lang_analysis.translate(text, lang)
