@@ -2,5 +2,5 @@
 export const colors = {
   teal: "#12474d",
   cream: "#fff8ec",
-  lime: "#c8f04b",
+  yellow: "#ffd23f",
 };

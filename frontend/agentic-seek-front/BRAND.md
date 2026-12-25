@@ -2,7 +2,7 @@
 
 Version 2.0 · September 2026 · Bespoke Oracle · saveitsomewhere.com
 
-> **Updated December 2026:** the mark is now the Block S (a segmented S with one lime piece), and section 7 has the only three colours. Other sections still describe the earlier Little Door design; ignore their logo and colour details.
+> **Updated December 2026:** the mark is now the Block S (a segmented S with one yellow piece), and section 7 has the only three colours. Other sections still describe the earlier Little Door design; ignore their logo and colour details.
 
 ---
 
@@ -71,9 +71,9 @@ Three colours only, taken from the logo. No tints, shades, gradients or other co
 
 | Name | Hex | Role |
 |---|---|---|
-| **Teal** | `#12474d` | Logo tile, dark background, text on cream and lime. |
+| **Teal** | `#12474d` | Logo tile, dark background, text on cream and yellow. |
 | **Cream** | `#fff8ec` | Light background, text on teal. |
-| **Lime** | `#c8f04b` | The logo's loose piece, highlights, cards. Only on teal: it disappears on cream. |
+| **Yellow** | `#ffd23f` | The logo's loose piece, highlights, cards. Only on teal: it disappears on cream. |
 
 ---
 
