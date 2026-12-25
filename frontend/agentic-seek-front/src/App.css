@@ -8,7 +8,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; flex-shrink: 0; }
 .header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .logo-container { display: flex; }
-.logo-icon { width: 32px; height: 32px; }
+.logo-icon { width: 40px; height: 40px; }
 .brand-text h1 { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .status-indicator { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--foreground); white-space: nowrap; }
