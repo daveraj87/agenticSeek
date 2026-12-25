@@ -1,15 +1,15 @@
-/* Three colours only: teal #12474d, cream #fff8ec, orange #ff7a3d (the logo). */
+/* Three colours only: teal #12474d, cream #fff8ec, orange #c8f04b (the logo). */
 :root, [data-theme="light"] {
   --background: #fff8ec;
   --foreground: #12474d;
-  --accent: #ff7a3d;
+  --accent: #12474d;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
   --background: #12474d;
   --foreground: #fff8ec;
-  --accent: #ff7a3d;
+  --accent: #c8f04b;
   color-scheme: dark;
 }
 
@@ -17,6 +17,6 @@
 html, body, #root { height: 100%; overflow: hidden; }
 body { background: var(--background); color: var(--foreground); }
 a { color: inherit; }
-::selection { background: #ff7a3d; color: #12474d; }
+::selection { background: #c8f04b; color: #12474d; }
 .theme-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--foreground); background: var(--background); color: var(--foreground); cursor: pointer; }
 .theme-toggle:hover { border-color: var(--accent); }
