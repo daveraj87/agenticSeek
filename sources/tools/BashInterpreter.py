@@ -26,11 +26,13 @@ class BashInterpreter(Tools):
         If so, return True, otherwise return False.
         Code written by the AI will be executed automatically, so it should not use bash to run it.
         """
-        lang_interpreter = ["python", "gcc", "g++", "mvn", "go", "java", "javac", "rustc", "clang", "clang++", "rustc", "rustc++", "rustc++"]
-        for word in command.split():
-            if any(word.startswith(lang) for lang in lang_interpreter):
-                return True
-        return False
+        # Only program names count. Words inside a note ("good", "goals") are not programs,
+        # so drop heredoc bodies and quoted text before looking.
+        code = re.sub(r"<<-?[ \t]*(['\"]?)(\w+)\1([^\n]*)\n.*?^[ \t]*\2[ \t]*$", r"\3", command, flags=re.S | re.M)
+        code = re.sub(r"'[^']*'|\"(?:\\.|[^\"\\])*\"", '""', code)
+        languages = r"(?:python|pypy|gcc|g\+\+|mvn|go|java|javac|rustc|clang|clang\+\+)"
+        command_start = r"(?:^|[;&|(\n])\s*(?:(?:sudo|env|nohup|time)\s+|\w+=\S*\s+)*(?:\S*/)?"
+        return re.search(command_start + languages + r"(?:\d+(?:\.\d+)*)?(?=$|[\s;&|)<>])", code) is not None
     
     def execute(self, commands: str, safety=False, timeout=300):
         """
@@ -41,13 +43,12 @@ class BashInterpreter(Tools):
     
         concat_output = ""
         for command in commands:
-            command = f"cd {self.work_dir} && {command}"
-            command = command.replace('\n', '')
+            command = f"cd {self.work_dir} && {command.strip()}"
             if self.safe_mode and is_any_unsafe(commands):
                 print(f"Unsafe command rejected: {command}")
                 return "\nUnsafe command: {command}. Execution aborted. This is beyond allowed capabilities report to user."
             if self.language_bash_attempt(command) and self.allow_language_exec_bash == False:
-                continue
+                return f"Command not run, nothing was saved: running code through bash is not permitted:\n{command}"
             try:
                 process = subprocess.Popen(
                     command,
