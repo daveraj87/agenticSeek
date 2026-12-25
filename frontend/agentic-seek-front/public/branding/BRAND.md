@@ -2,6 +2,8 @@
 
 Version 2.0 · September 2026 · Bespoke Oracle · saveitsomewhere.com
 
+> **Logo updated December 2026:** the mark is now the Block S (a segmented S with one orange piece), replacing The Little Door. Sections on the door below, and the stacked, horizontal and wordmark files, still show the old design and need redoing.
+
 ---
 
 ## 1. Logo concept: The Little Door
