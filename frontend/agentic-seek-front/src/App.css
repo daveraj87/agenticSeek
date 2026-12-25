@@ -69,3 +69,26 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ring); outline-
   .examples { grid-template-columns: 1fr; margin-top: 20px; }
   .status-indicator span { display: none; }
 }
+
+/* Bold welcome screen: deep teal, big headline, solid colour cards */
+.app:has(.chat-section.empty) { --background: #12474d; --foreground: #fff8ec; --muted-foreground: #bfe0da; --card: #fff8ec; --border: transparent; --secondary: #1d5c63; --secondary-foreground: #fff8ec; --primary: #f26b2c; --primary-foreground: #12272a; --ring: #ffb347; background: var(--background); color: var(--foreground); }
+[data-theme="dark"] .app:has(.chat-section.empty) { --background: #081a1c; }
+.app:has(.chat-section.empty) .theme-toggle { background: var(--secondary); color: var(--foreground); }
+.chat-section.empty { max-width: 920px; }
+.empty .welcome h2 { font-size: clamp(2.6rem, 7.5vw, 5rem); line-height: 1.02; }
+.empty .welcome .dot { color: #ff7a3d; }
+.empty .welcome p { font-size: 1.15rem; margin-top: 16px; }
+.empty .examples { margin-top: 36px; gap: 16px; }
+.empty .example { border: 0; border-radius: 22px; padding: 22px; min-height: 150px; color: #12272a; transition: transform 0.15s ease; }
+.empty .example:nth-child(1) { background: #ff7a3d; }
+.empty .example:nth-child(2) { background: #ffc44d; }
+.empty .example:nth-child(3) { background: #8fe0c8; }
+.empty .example:hover { transform: translateY(-4px); }
+.empty .example strong { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-size: 1.35rem; line-height: 1.2; }
+.empty .example span { color: #12272a; font-size: 0.95rem; }
+.empty .input-form { color: #12272a; border-radius: 999px; padding: 10px 10px 10px 28px; }
+.empty .input-form input { min-height: 52px; font-size: 1.1rem; }
+.empty .input-form input::placeholder { color: #4f6668; }
+.empty .send-button { width: 52px; height: 52px; border-radius: 999px; }
+.empty .send-button:disabled { opacity: 0.6; }
+@media (max-width: 768px) { .empty .example { min-height: 0; padding: 18px; } .chat-section.empty { gap: 10px; } }
