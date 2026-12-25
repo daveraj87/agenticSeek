@@ -211,7 +211,7 @@ function App() {
         <div className="header-brand">
           <div className="logo-container">
             <img
-              src={isDark || messages.length === 0 ? "/branding/svg/icon-dark.svg" : "/branding/svg/icon.svg"}
+              src={isDark ? "/branding/svg/icon-dark.svg" : "/branding/svg/icon.svg"}
               alt="Save It Somewhere"
               className="logo-icon"
             />
