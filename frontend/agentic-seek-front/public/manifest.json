@@ -35,7 +35,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#1C4D52",
-  "background_color": "#F6F2E9",
+  "theme_color": "#12474d",
+  "background_color": "#12474d",
   "categories": ["productivity", "utilities"]
 }

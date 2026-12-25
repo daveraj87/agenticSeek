@@ -2,6 +2,8 @@
 
 Version 2.0 · September 2026 · Bespoke Oracle · saveitsomewhere.com
 
+> **Updated December 2026:** the mark is now the Block S (a segmented S with one yellow piece), and section 7 has the only three colours. Other sections still describe the earlier Little Door design; ignore their logo and colour details.
+
 ---
 
 ## 1. Logo concept: The Little Door
@@ -65,34 +67,15 @@ Below 24 px use the small cut, never the standard mark.
 
 ## 7. Colour palette
 
+Three colours only, taken from the logo. No tints, shades, gradients or other colours.
+
 | Name | Hex | Role |
 |---|---|---|
-| **Harbor** | `#1C4D52` | Primary. The tile, primary buttons, links on light surfaces. |
-| **Ember** | `#CF6A3C` | Accent. The dot, the wordmark's full stop, the "saved" state. Small doses only. |
-| **Ink** | `#12272A` | Text on light surfaces. |
-| **Cream** | `#F6F2E9` | Light background. Also the mark on dark surfaces. |
-| **Mist** | `#DCE8E5` | Secondary surface: cards, tags, hover states on light. |
-| **Paper** | `#FFFFFF` | White. Cards on Cream, input fields. |
-| **Night** | `#0E1F21` | Dark background. |
-| **Slate** | `#5B7275` | Secondary text on light surfaces. |
+| **Teal** | `#12474d` | Logo tile, dark background, text on cream and yellow. |
+| **Cream** | `#fff8ec` | Light background, text on teal. |
+| **Yellow** | `#ffd23f` | The logo's loose piece, highlights, cards. Only on teal: it disappears on cream. |
 
-Contrast, measured against WCAG 2.x:
-
-| Pair | Ratio | Passes |
-|---|---|---|
-| Ink on Cream | 13.9 : 1 | AAA text |
-| Cream on Night | 15.2 : 1 | AAA text |
-| Harbor on Cream | 8.4 : 1 | AAA text |
-| Harbor on Paper | 9.4 : 1 | AAA text |
-| Cream on Harbor | 8.4 : 1 | AAA text (buttons) |
-| Slate on Cream | 4.6 : 1 | AA text |
-| Ember on Cream | 3.3 : 1 | Graphics and large text only |
-| Ember on Night | 4.7 : 1 | AA text |
-| Ember on Harbor | 2.6 : 1 | Decorative only |
-
-So: Ember is never used for body text on light surfaces, and never as text on Harbor. It is a dot, a full stop, an underline, a status colour.
-
-No gradients. No purple. No blue-to-violet AI glow.
+---
 
 ## 8. Typography
 
