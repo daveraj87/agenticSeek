@@ -4,6 +4,7 @@ import axios from "axios";
 import "./App.css";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { ResizableLayout } from "./components/ResizableLayout";
+import { ScreenshotLibrary } from "./components/ScreenshotLibrary";
 import { useTheme } from "./contexts/ThemeContext";
 import { replyText, isRepeatReply } from "./replies";
 
@@ -18,6 +19,7 @@ const EXAMPLES = [
 
 function App() {
   const { isDark } = useTheme();
+  const [page, setPage] = useState("screenshots");
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -206,17 +208,27 @@ function App() {
           </div>
         </div>
         <div className="header-actions">
-          <div className={`status-indicator ${isOnline ? "online" : "offline"}`}>
-            <div className="status-dot"></div>
-            <span>{isOnline ? "Ready" : "Not connected"}</span>
-          </div>
+          <nav className="view-tabs" aria-label="Sections">
+            {[["screenshots", "Screenshots"], ["ask", "Ask"]].map(([id, label]) => (
+              <button type="button" key={id} aria-pressed={page === id} onClick={() => setPage(id)}>
+                {label}
+              </button>
+            ))}
+          </nav>
+          {page === "ask" && (
+            <div className={`status-indicator ${isOnline ? "online" : "offline"}`}>
+              <div className="status-dot"></div>
+              <span>{isOnline ? "Ready" : "Not connected"}</span>
+            </div>
+          )}
           <div>
             <ThemeToggle />
           </div>
         </div>
       </header>
       <main className="main">
-        {(() => {
+        {page === "screenshots" && <ScreenshotLibrary />}
+        {page === "ask" && (() => {
           const chat = (
           <div className={`chat-section ${messages.length === 0 ? "empty" : ""}`}>
             {messages.length === 0 ? (
