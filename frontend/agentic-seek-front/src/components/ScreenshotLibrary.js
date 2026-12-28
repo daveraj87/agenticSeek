@@ -159,7 +159,7 @@ export function ScreenshotLibrary() {
       <div className="library-inner">
         <div className="library-intro">
           <h2>Save it. Find it<span className="dot">.</span></h2>
-          <p>Add a screenshot, then search for any word in it. It stays on this device.</p>
+          <p>Add a screenshot, then search for any word in it. Your screenshots never leave your device. No account, no uploads.</p>
           <button type="button" className="add-button" onClick={() => picker.current.click()}>
             Add screenshots
           </button>
