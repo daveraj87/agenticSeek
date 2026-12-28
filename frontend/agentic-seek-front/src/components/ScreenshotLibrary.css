@@ -1,0 +1,27 @@
+.library { height: 100%; overflow-y: auto; border: 3px dashed transparent; border-radius: 22px; }
+.library.dragging { border-color: var(--accent); }
+.library-inner { max-width: 960px; margin: 0 auto; padding: 16px 0 32px; display: flex; flex-direction: column; gap: 16px; }
+.library-intro { text-align: center; }
+.library-intro h2 { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; }
+.library-intro .dot { color: var(--accent); }
+.library-intro p { margin: 10px 0 18px; }
+.add-button { background: #ffd23f; color: #12474d; border: 0; border-radius: 999px; padding: 14px 30px; font-weight: 600; }
+.hint { display: block; font-size: 0.85rem; margin-top: 8px; }
+.library-search { width: 100%; background: var(--background); color: var(--foreground); border: 2px solid var(--foreground); border-radius: 999px; padding: 14px 24px; font: inherit; }
+.library-search::placeholder { color: var(--foreground); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.shot { background: var(--background); border: 1px solid var(--foreground); border-radius: 16px; padding: 8px; text-align: left; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot:hover { border-color: var(--accent); }
+.shot img { width: 100%; height: 160px; object-fit: cover; object-position: left top; border-radius: 10px; }
+.shot span { font-size: 0.8rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 4px; }
+.viewer { position: fixed; inset: 0; background: rgba(18, 71, 77, 0.85); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.viewer-card { background: var(--background); color: var(--foreground); border-radius: 18px; padding: 16px; width: min(760px, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.viewer-card img { max-width: 100%; max-height: 60vh; object-fit: contain; }
+.viewer-card pre { white-space: pre-wrap; font: inherit; font-size: 0.9rem; margin: 0; }
+.viewer-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.viewer-actions button { background: none; border: 1px solid var(--foreground); border-radius: 10px; padding: 8px 16px; }
+.viewer-actions .primary { background: var(--foreground); color: var(--background); }
+.view-tabs { display: flex; gap: 6px; }
+.view-tabs button { background: none; border: 1px solid var(--foreground); border-radius: 999px; padding: 4px 14px; }
+.view-tabs button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+@media (max-width: 560px) { .header { flex-wrap: wrap; } .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
