@@ -10,6 +10,8 @@ import { replyText, isRepeatReply } from "./replies";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 console.log("Using backend URL:", BACKEND_URL);
+// The online build has no server, so it offers the screenshot library only.
+const HAS_SERVER = Boolean(BACKEND_URL);
 
 const EXAMPLES = [
   { title: "Research something", text: "Search the web for the best note-taking apps and summarise them" },
@@ -59,6 +61,7 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!HAS_SERVER) return undefined;
     const intervalId = setInterval(() => {
       checkHealth();
       fetchLatestAnswer();
@@ -208,13 +211,15 @@ function App() {
           </div>
         </div>
         <div className="header-actions">
-          <nav className="view-tabs" aria-label="Sections">
-            {[["screenshots", "Screenshots"], ["ask", "Ask"]].map(([id, label]) => (
-              <button type="button" key={id} aria-pressed={page === id} onClick={() => setPage(id)}>
-                {label}
-              </button>
-            ))}
-          </nav>
+          {HAS_SERVER && (
+            <nav className="view-tabs" aria-label="Sections">
+              {[["screenshots", "Screenshots"], ["ask", "Ask"]].map(([id, label]) => (
+                <button type="button" key={id} aria-pressed={page === id} onClick={() => setPage(id)}>
+                  {label}
+                </button>
+              ))}
+            </nav>
+          )}
           {page === "ask" && (
             <div className={`status-indicator ${isOnline ? "online" : "offline"}`}>
               <div className="status-dot"></div>
