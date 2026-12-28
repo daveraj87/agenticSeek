@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { listShots, saveShot, removeShot, findShots } from "../library";
+import {
+  listShots, saveShot, removeShot, findShots, makeBackup, readBackup, roomLeft, FREE_LIMIT,
+} from "../library";
 import { readWords } from "../ocr";
 import "./ScreenshotLibrary.css";
 
 const TYPES = /^image\/(png|jpe?g|webp)$/;
+const BUY_URL = process.env.REACT_APP_BUY_URL;
 
 function Picture({ blob, alt }) {
   const [url, setUrl] = useState("");
@@ -23,7 +26,9 @@ export function ScreenshotLibrary() {
   const [openId, setOpenId] = useState(null);
   const [confirming, setConfirming] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [full, setFull] = useState(false);
   const picker = useRef(null);
+  const restorer = useRef(null);
   const queue = useRef(Promise.resolve());
   const removed = useRef(new Set());
 
@@ -64,8 +69,15 @@ export function ScreenshotLibrary() {
       return;
     }
     setProblem("");
+    let room = Infinity;
+    try {
+      room = roomLeft((await listShots()).length, BUY_URL);
+    } catch (error) {
+      // Saving below reports a store that will not open.
+    }
+    setFull(images.length > room);
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-    for (const file of images) {
+    for (const file of images.slice(0, room)) {
       const shot = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
         name: file.name || "Pasted screenshot",
@@ -83,6 +95,37 @@ export function ScreenshotLibrary() {
       read(shot);
     }
   }, [read, refresh]);
+
+  const backUp = async () => {
+    try {
+      const url = URL.createObjectURL(new Blob([await makeBackup(shots)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `save-it-somewhere-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      setProblem("The backup could not be made.");
+    }
+  };
+
+  // Restoring adds what is missing and leaves existing screenshots alone.
+  const restore = async (file) => {
+    if (!file) return;
+    setProblem("");
+    try {
+      const have = new Set((await listShots()).map((s) => s.id));
+      for (const shot of readBackup(await file.text())) {
+        if (!have.has(shot.id)) {
+          removed.current.delete(shot.id);
+          await saveShot(shot);
+        }
+      }
+    } catch (error) {
+      setProblem("That backup could not be restored. Choose a file made with Back up.");
+    }
+    refresh();
+  };
 
   useEffect(() => {
     const onPaste = (event) => {
@@ -142,9 +185,27 @@ export function ScreenshotLibrary() {
         )}
         {reading > 0 && <p className="notice" role="status">Reading {reading} screenshot{reading > 1 ? "s" : ""}...</p>}
         {problem && <p className="error" role="alert">{problem}</p>}
+        {full && (
+          <p className="notice" role="alert">
+            The free version holds {FREE_LIMIT} screenshots. <a href={BUY_URL}>Get unlimited for US$12, paid once</a>.
+          </p>
+        )}
         {shots.length > 0 && found.length === 0 && (
           <p className="notice">No screenshot has "{query}".</p>
         )}
+
+        <div className="backup">
+          {shots.length > 0 && <button type="button" onClick={backUp}>Back up</button>}
+          <button type="button" onClick={() => restorer.current.click()}>Restore a backup</button>
+          <input
+            ref={restorer}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            data-testid="restorer"
+            onChange={(e) => { restore(e.target.files[0]); e.target.value = ""; }}
+          />
+        </div>
 
         <div className="shots">
           {found.map((shot) => (
