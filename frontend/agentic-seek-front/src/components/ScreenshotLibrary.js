@@ -115,11 +115,13 @@ export function ScreenshotLibrary() {
     setProblem("");
     try {
       const have = new Set((await listShots()).map((s) => s.id));
-      for (const shot of readBackup(await file.text())) {
-        if (!have.has(shot.id)) {
-          removed.current.delete(shot.id);
-          await saveShot(shot);
-        }
+      const missing = readBackup(await file.text()).filter((s) => !have.has(s.id));
+      // Restoring counts towards the free limit, or backups could be stacked past it.
+      const room = roomLeft(have.size, BUY_URL);
+      setFull(missing.length > room);
+      for (const shot of missing.slice(0, room)) {
+        removed.current.delete(shot.id);
+        await saveShot(shot);
       }
     } catch (error) {
       setProblem("That backup could not be restored. Choose a file made with Back up.");
